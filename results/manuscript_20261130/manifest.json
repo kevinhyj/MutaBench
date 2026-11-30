@@ -1,0 +1,123 @@
+{
+  "version": "2026-11-30",
+  "protein_assays": 93,
+  "common_records": 206,
+  "files": {
+    "README.md": {
+      "sha256": "087cb5997df222410d7b19212ce514934b9e9e5265430c21075f0ecec704f63f",
+      "bytes": 2629
+    },
+    "data/README.md": {
+      "sha256": "c709d9557c15ac7c803128d467d28059e8bdd43aa00fb06520ee37fc9c36f8d3",
+      "bytes": 1626
+    },
+    "data/SourceData_ED1.csv": {
+      "sha256": "39252f0b538dacb63016bb59c345ee5d26634a2d949b5d5b6cc72045a871b06d",
+      "bytes": 232956
+    },
+    "data/SourceData_ED10.csv": {
+      "sha256": "b2a49e90245dd794bc7f971ee863b61e0da0c4fea80b784c5cefa4b3e71733ab",
+      "bytes": 795178
+    },
+    "data/SourceData_ED3.csv": {
+      "sha256": "90cc1ef17ec2c1a480bd61f69fdf248844a22546109eed2e6869d24456c972f8",
+      "bytes": 61826
+    },
+    "data/SourceData_ED4.csv": {
+      "sha256": "7e5e20cc9b9263a959eed4850c7b6a662362e34f32b3188a311bbf03a21496b6",
+      "bytes": 485378
+    },
+    "data/SourceData_ED5.csv": {
+      "sha256": "f2008b4fa3a8c2ca218a2e57c0c6637b783fd3b98e2cb408bb4702cac269a1c7",
+      "bytes": 765700
+    },
+    "data/SourceData_ED6.csv": {
+      "sha256": "84e7152d3da57a5418dba882f648bc1540ab4bf7ad4a4a6eec3da0ab6cec30dc",
+      "bytes": 6253
+    },
+    "data/SourceData_ED9.csv": {
+      "sha256": "ee6d749ad82ea1c32bf71c9e01b98ce0d4e1c50c3269e8d99b9e2ea1e90ecdd8",
+      "bytes": 25604
+    },
+    "data/SourceData_Fig1_protein_per_assay.csv": {
+      "sha256": "6cdd421df556dc595f3cc4fb62eb10a62ccbe1eccce6309a0b75d70d19c5cb1c",
+      "bytes": 93416
+    },
+    "data/SourceData_Fig1_provenance.json": {
+      "sha256": "7dc27080c0b3a40074ee7543a97fc93a1892189dc28aec52bbdef902d877a791",
+      "bytes": 1670
+    },
+    "data/SourceData_Fig1a.csv": {
+      "sha256": "6eac7874cf9a079f392fd736d1f1c368f60825054500d46bbaf406ff2b9bee65",
+      "bytes": 108897
+    },
+    "data/SourceData_Fig2/Fig2bc_per_episode.csv": {
+      "sha256": "1e75f6d34d606066442ed77cdb5c3b841bd82a4058ec654c92ec2e21dd6861b7",
+      "bytes": 84376
+    },
+    "data/SourceData_Fig2/Fig2bc_plot_summary.csv": {
+      "sha256": "f8a2f75b3641fc2723daae65e6972e148d706dac945af7b1f042bc4ea54c052d",
+      "bytes": 2662
+    },
+    "data/SourceData_Fig2/Fig2def_per_assay.csv": {
+      "sha256": "6e7b18f5599f8da8d0a6e2b4d8ce6ce8c5920fa550e6a1d021abce12339c48f0",
+      "bytes": 792360
+    },
+    "data/SourceData_Fig2/Fig2def_plot_summary.csv": {
+      "sha256": "1b98220ccbf4c86da6691ac7e8913d45e4ffdac03d6de86312f04c7f3bced4b2",
+      "bytes": 5706
+    },
+    "data/SourceData_Fig2/Fig2hij_per_assay.csv": {
+      "sha256": "9e2ec4bd6d44730878b34721d94f4912c91daaa52baa65f11eba879727b7ad46",
+      "bytes": 850309
+    },
+    "data/SourceData_Fig2/Fig2hij_round_summary.csv": {
+      "sha256": "ffdbdd85fa6f8ae7c0ab7a27c83737dfe60df5070496315a6c6678fcce45a911",
+      "bytes": 8993
+    },
+    "data/SourceData_Fig2/Fig2k_per_assay.csv": {
+      "sha256": "7cded2c9443de18450d815511f00fa4777dc63b6b8899e5b202d135983492a0b",
+      "bytes": 554633
+    },
+    "data/SourceData_Fig2/Fig2k_plot_summary.csv": {
+      "sha256": "feff2cbd05b8f826ceb22f1804e2332a574da8c9d1f57e5ca5096c1d9225307d",
+      "bytes": 18517
+    },
+    "data/SourceData_Fig2/Fig2l_per_assay.csv": {
+      "sha256": "b76b3f06ce324fd860169b7b37bf71d65536e5e87e29c4ab0a686ce6dfcc6f3b",
+      "bytes": 337920
+    },
+    "data/SourceData_Fig2/Fig2l_plot_summary.csv": {
+      "sha256": "01610a2934112308abe8c22ab1cc68232a7b98148caa0cd02ae9fb0493f71d88",
+      "bytes": 4805
+    },
+    "data/SourceData_Fig2/README.md": {
+      "sha256": "2e5e6badf4cf7bac9e275389e80ae39d4b37523566fb13cca812ef5a2f9b1a82",
+      "bytes": 4149
+    },
+    "data/SupplementaryTable1_feedback_assays.csv": {
+      "sha256": "926c1c5e038d798a72e936e3d6e74c5fd8bbd31320873f935fba39cb08c3a8bc",
+      "bytes": 9285
+    },
+    "data/SupplementaryTable1_fewshot_assays.csv": {
+      "sha256": "afa19f7e802266b4e3647c6f22a535f137cb3ac069cf6c456fa59634a3121ceb",
+      "bytes": 9784
+    },
+    "data/SupplementaryTable1_final_cohorts.csv": {
+      "sha256": "3b4586ab6ee8dd33d284900db944143f1d6b107396b5048ad2387c173e3898ea",
+      "bytes": 15634
+    },
+    "data/SupplementaryTable1_strict_extrapolation.csv": {
+      "sha256": "aa6fa7d8515a385b63513579162f12e8a9727889671cebfce45a0d1861e4550a",
+      "bytes": 1437
+    },
+    "data/SupplementaryTable1_zero_shot_inventory.csv": {
+      "sha256": "951dbee7f8dad5c3e1e9bb8824274a184a3497cd8f546c15b65d72db59471310",
+      "bytes": 47313
+    },
+    "data/SupplementaryTable3_assay_categories.csv": {
+      "sha256": "4a2328f75836ce153cc814d147e08fe32980928c256d08b996504da97d48ca1d",
+      "bytes": 56452
+    }
+  }
+}
