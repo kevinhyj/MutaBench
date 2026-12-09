@@ -59,8 +59,7 @@ instructions rather than duplicate installed environments or proprietary tools.
 
 ## Download and restore
 
-The [Hugging Face dataset card](https://huggingface.co/datasets/yanjiehuang/MutaBench) is public.
-Sign in and request access on that page to download the data after approval.
+The [Hugging Face dataset repository](https://huggingface.co/datasets/yanjiehuang/MutaBench) is public.
 
 Install the data extra and download either the lightweight tables or the complete pack:
 

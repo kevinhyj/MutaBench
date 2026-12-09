@@ -1,10 +1,41 @@
 cff-version: 1.2.0
-message: "Please cite this repository when using MutaBench."
+message: "If you use MutaBench in your research, please cite the preprint below."
 title: MutaBench
 type: software
 version: 0.1.0
 authors:
-  - name: kevinhyj
+  - given-names: Yanjie
+    family-names: Huang
 repository-code: "https://github.com/kevinhyj/MutaBench"
 license: MIT
-
+preferred-citation:
+  type: unpublished
+  title: "General-purpose language models predict variant effects across molecular systems"
+  authors:
+    - given-names: Yanjie
+      family-names: Huang
+    - given-names: Mengyan
+      family-names: Chen
+    - given-names: Yunpeng
+      family-names: Xia
+    - given-names: Antonia
+      family-names: Panescu
+    - given-names: Yueyang
+      family-names: Tang
+    - given-names: Junxi
+      family-names: Wang
+    - given-names: Yi
+      family-names: Zhu
+    - given-names: Xi
+      family-names: Chen
+    - given-names: Xuefeng
+      family-names: Liu
+    - given-names: Li Erran
+      family-names: Li
+    - given-names: Shuangjia
+      family-names: Zheng
+    - given-names: Rex
+      family-names: Ying
+  year: 2026
+  doi: 10.48550/arXiv.2612.07874
+  url: "https://arxiv.org/abs/2612.07874"
