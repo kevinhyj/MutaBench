@@ -112,7 +112,7 @@ def build_parser() -> argparse.ArgumentParser:
     hb.add_argument("--threshold", type=float, default=0.5)
     hb.add_argument("--dataset-name", default="mutabench-core")
     hb.add_argument("--dataset-version", default="1.0")
-    hb.add_argument("--base-image", default="ghcr.io/kevinhyj/mutabench:0.2.0")
+    hb.add_argument("--base-image", default="ghcr.io/kevinhyj/mutabench:1.0.0")
     hb.add_argument("--domain", default=None)
     hb.add_argument("--output", type=Path, required=True)
 

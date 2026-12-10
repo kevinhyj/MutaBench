@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use MutaBench in your research, please cite the preprint below."
 title: MutaBench
 type: software
-version: 0.1.0
+version: 1.0.0
 authors:
   - given-names: Yanjie
     family-names: Huang
