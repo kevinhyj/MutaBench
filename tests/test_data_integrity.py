@@ -16,8 +16,8 @@ def release(tmp_path, name='tables/queries.parquet'):
     path=tmp_path/name
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_bytes(b'frozen table fixture')
-    record=dict(path=name,bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
-    data=dict(schema='mutabench-data-release-v1',manifests=[],tables=[record],archives=[])
+    record={'path': name,'bytes': path.stat().st_size,'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+    data={'schema': 'mutabench-data-release-v1','manifests': [],'tables': [record],'archives': []}
     (tmp_path/'RELEASE.json').write_text(json.dumps(data))
     return path,data
 

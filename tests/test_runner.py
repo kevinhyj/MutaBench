@@ -5,7 +5,11 @@ from pathlib import Path
 import pytest
 
 from mutabench.runner import MockPredictor, PythonCallableAdapter, run_benchmark
-from mutabench.runner.prompts import assert_label_free, build_user_prompt, parse_score_response
+from mutabench.runner.prompts import (
+    assert_label_free,
+    build_user_prompt,
+    parse_score_response,
+)
 
 
 def test_parse_score_response_handles_fences_and_rejects_missing():

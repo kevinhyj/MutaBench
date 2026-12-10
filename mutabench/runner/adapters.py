@@ -11,7 +11,12 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from .prompts import SYSTEM_PROMPT, build_repair_prompt, build_user_prompt, parse_score_response
+from .prompts import (
+    SYSTEM_PROMPT,
+    build_repair_prompt,
+    build_user_prompt,
+    parse_score_response,
+)
 
 
 @dataclass

@@ -67,7 +67,7 @@ def build_repair_prompt(expected_ids: list[str], error_reason: str) -> str:
 
 def _extract_json_text(raw_text: str) -> str:
     text = raw_text.strip()
-    fence = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, flags=re.S)
+    fence = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, flags=re.DOTALL)
     if fence:
         return fence.group(1)
     start = text.find("{")

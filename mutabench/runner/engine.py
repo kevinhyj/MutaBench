@@ -126,7 +126,7 @@ def run_benchmark(
                     "latency_s": float(res.latency_s),
                     "repairs": int(res.repairs),
                 }
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 last_exc = exc
                 if attempt < max_retries:
                     time.sleep(min(2.0 ** attempt, 8.0))

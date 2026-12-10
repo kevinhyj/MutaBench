@@ -47,3 +47,10 @@ include = ["mutabench*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "SIM", "C4", "FURB"]
+ignore = ["E501"]
+
