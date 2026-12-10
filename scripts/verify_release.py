@@ -24,7 +24,7 @@ def verify():
     for row in catalog:
         if row["n"] != len(row["candidate_ids"]) or row["n"] != len(set(row["candidate_ids"])):
             raise ValueError("Invalid frozen candidate order")
-    metrics = json.loads((ROOT / "results/single_chain_metrics.json").read_text())["rows"]
+    metrics = json.loads((ROOT / "paper/results/single_chain_metrics.json").read_text())["rows"]
     cells = set()
     for row in metrics:
         identity = tuple(row.get(k) for k in ("domain", "assay", "model_key", "arm", "aggregation"))
@@ -45,7 +45,7 @@ def verify():
                 or set(bar["assay_ids"]) != set(packet["cohort"]) or len(bar["values"]) != bar["n"]
                 or not math.isclose(math.fsum(bar["values"]) / bar["n"], bar["mean"], abs_tol=1e-12)):
                 raise ValueError("Figure values/mean differ: " + bar["name"])
-    complexes = json.loads((ROOT / "results/complex_metrics.json").read_text())["rows"]
+    complexes = json.loads((ROOT / "paper/results/complex_metrics.json").read_text())["rows"]
     for row in complexes:
         if row["status"] == "complete" and row["n_expected"] != row["n_predicted"]:
             raise ValueError("Complex complete status has incomplete coverage")

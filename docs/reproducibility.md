@@ -15,9 +15,10 @@ Python protocol/baseline source and publication images are copied byte-for-byte.
 Legacy source can still contain historical path defaults; these are not runnable
 public download locations or bundled credentials.
 
-The relative `code` compatibility link points to `baselines/evagent` so original
-protocol source-hash checks can locate the exported implementation. The small
-`experiments/pg_rna_seed42_n250_v1/prepare.py` reference is the original cleaning
+The former root-level `code` compatibility symlink to `baselines/evagent` has been removed as part of the
+`paper/` reorganization. To invoke legacy protocol entry points such as `paper/protocols/zeroshot/run_frozen.py`,
+expose the exported implementation with `PYTHONPATH=paper/baselines/evagent`. The small
+`paper/experiments/pg_rna_seed42_n250_v1/prepare.py` reference is the original cleaning
 implementation used by synthetic sampling-replay tests; scientific data files
 are not bundled there.
 
@@ -62,5 +63,5 @@ latter; it does not claim the former for every historical run.
 
 External-model readiness varies. Historical optional weights, submodules,
 services, licensed executables and host environments are not made complete by
-publishing their adapter code. `baselines/catalog.json` is historical metadata,
+publishing their adapter code. `paper/baselines/catalog.json` is historical metadata,
 not a guarantee of current service availability or all-assay inference coverage.

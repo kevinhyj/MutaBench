@@ -15,7 +15,7 @@ def main():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     root = Path(__file__).resolve().parents[1]
-    packets = sorted((root / "results/figure_packets").glob("*.json"))
+    packets = sorted((root / "paper/results/figure_packets").glob("*.json"))
     args.output.mkdir(parents=True)
     for path in packets:
         packet = json.loads(path.read_text())
@@ -45,7 +45,7 @@ def main():
         plt.close(fig)
     (args.output / "README.txt").write_text(
         "Portable redraw of saved numeric packets with Matplotlib defaults.\n"
-        "See figures/published for byte-identical historical publication figures.\n"
+        "See paper/figures/published for byte-identical historical publication figures.\n"
         "Best-arm plots are descriptive same-cohort selection, not held-out model selection.\n")
     print(f"Validated and redrew {len(packets)} figures; model calls: 0")
 
