@@ -1,0 +1,13 @@
+services:
+  mutabench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/kevinhyj/mutabench:0.2.0
+    volumes:
+      - ./outputs:/app/outputs
+      - ./submissions:/app/submissions
+      - ${HOME}/.cache/mutabench:/root/.cache/mutabench
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - HF_TOKEN=${HF_TOKEN:-}

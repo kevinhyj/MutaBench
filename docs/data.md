@@ -1,91 +1,49 @@
 # Dataset distribution
 
-The code repository contains metadata, hashes, synthetic examples and saved
-performance tables. Scientific inputs are distributed separately in
-[yanjiehuang/MutaBench](https://huggingface.co/datasets/yanjiehuang/MutaBench).
-`benchmark/data_release.json` pins the verified dataset commit and release
-manifest checksum. See that binding for visibility and upload verification.
+The code repository contains metadata, hashes, synthetic examples, `benchmark/core_cohort.json`, and saved performance tables. Scientific inputs are distributed publicly in [yanjiehuang/MutaBench](https://huggingface.co/datasets/yanjiehuang/MutaBench) on Hugging Face.
 
-## Release layout
+## Public Hugging Face canonical layout
 
-```text
-MutaBench dataset/
-  README.md                   dataset card and loading configurations
-  SOURCES.md                  upstream sources and source-specific terms
-  RELEASE.json                archive/table sizes and SHA256 checksums
-  FILES.jsonl                 original file paths, sizes, hashes and archive
-  PLAN.json                   export scope, missing assets and exclusions
-  tables/queries.parquet      label-free single-chain queries
-  tables/labels.parquet       independent evaluator labels
-  tables/labels.csv           labels in the evaluation CLI format
-  tables/tasks.json           task definitions for the evaluation CLI
-  archives/data-0000.tar.gz   original files at pipeline-relative paths
-  ...
-  archives/data-0058.tar.gz
-```
+The public `yanjiehuang/MutaBench` repository exposes:
+- `browse/`: 8 native Parquet configurations rendered in the Hugging Face Dataset Viewer (`Protein`, `RNA`, `Ligand-Regression`, `Ligand-Classification`, `Protein-Protein`, `Protein-Ligand`, `Protein-RNA`, `Protein-DNA`).
+- `docs/previews/`: Compact JSON task examples for complexes, ADMET, and few-shot RNA.
+- `resources/tables/`: Label-free `queries.parquet`, independent evaluator `labels.parquet`, `labels.csv`, and `tasks.json` covering the 249 registered single-chain tasks (`61,688` queries).
+- `archives/`: 59 compressed `.tar.gz` shards (`217,835` files, ~24.6 GB compressed / 54.5 GB expanded) containing zero-shot evidence (MSA/structures), few-shot/multiround splits, and complex/ADMET sources.
+- `RELEASE.json`, `FILES.jsonl`, `PLAN.json`, `SOURCES.md`: Pinned checksums, file inventory, and source-specific license terms.
 
-The 59 archives contain 217,835 files: public single-chain and complex sources,
-ADMET inputs, zero-shot inputs and evaluator references, few-shot/multiround
-splits, allowed support examples, independent query evaluators, and selected
-MSA, structure and feature evidence. `FILES.jsonl` records each original file's
-hash and archive membership. Restoration preserves the original paths and bytes.
+> **Leakage hygiene**: Some exploration tables in `browse/` (such as `Ligand-*` and `Protein-*` complex tables) include reference `label` or `score` columns for dataset inspection. When benchmarking models or exporting Harbor containers, always supply strictly label-free query inputs (`resources/tables/queries.parquet` or sanitized task inputs) and keep ground-truth labels exclusively in the evaluator/verifier path.
 
-The 249-task query/label tables cover the registered single-chain source pool;
-they are not a unified table of every complex, ADMET or few-shot protocol.
-Use the corresponding frozen archive files and protocol for those experiments.
-Historical versions and selected figure cohorts remain distinct. Complete raw
-prediction archives and API call histories are not included, so this release
-does not support recomputing every historical metric from raw predictions.
+## Download with the unified CLI
 
-## Versioning and boundaries
-
-- Pin the dataset commit revision in code release metadata; do not rely on a
-  mutable `main` revision to reproduce a paper.
-- Record upstream version, source location, readout, units, score direction,
-  cleaning/deduplication and candidate-selection rules for every assay.
-- Separate the registered source pool from eligibility, available evidence,
-  admitted model tasks, complete predictions and each reported paired cohort.
-- Keep support and independent query labels in separate files and loading paths.
-- Preserve missing features as unavailable/null with reasons. Missing evidence
-  is not a score of zero.
-- Include only assets cleared for redistribution under their source terms.
-  Private cohorts and sources with unresolved sharing permission are not part
-  of the public package by default. This also applies to prompts or prediction
-  records containing their sequences or measurements.
-
-Model weights and third-party executables belong to their original distribution
-channels. The benchmark should point to their exact version/checksum and setup
-instructions rather than duplicate installed environments or proprietary tools.
-
-## Download and restore
-
-The [Hugging Face dataset repository](https://huggingface.co/datasets/yanjiehuang/MutaBench) is public.
-
-Install the data extra and download either the lightweight tables or the complete pack:
+Install the `data` extra and fetch only the split you need:
 
 ```bash
 python -m pip install -e '.[data]'
+
+# Lightweight browse Parquets + previews + evaluation tables (~55 MB)
+mutabench download --split core
+
+# Browser-only Parquets (~51 MB)
+mutabench download --split browse
+
+# Pinned evaluation tables and manifests (legacy-compatible)
 python scripts/download_data.py --tables-only --output outputs/data-tables
 
-# Full release, into a different fresh directory:
+# Full 24.6 GB release + checksum-verified restoration
 python scripts/download_data.py --output outputs/data-full
 python3.12 scripts/restore_data.py \
   --download outputs/data-full --output /path/to/restored-data
 ```
 
-Authentication uses your normal Hugging Face login or `HF_TOKEN`; credentials
-are not stored in this repository. The downloader pins an immutable revision
-and verifies artifact SHA256 values. The restorer additionally validates tar
-membership and each restored file's byte size and SHA256; external symbolic
-links and archive traversal are rejected.
+Authentication uses your normal Hugging Face login or `HF_TOKEN` when rate limits apply; credentials are never stored in this repository.
 
-The tables provide 61,688 frozen, label-free queries across the 249 registered
-single-chain tasks, matching independent evaluator labels and `tasks.json` for
-the model-independent evaluation CLI. Few-shot/multiround splits, support,
-independent evaluators and evidence remain in the pipeline-relative archives.
-The release pack is about 24.6 GB compressed and 54.5 GB expanded. Keep these
-separate from the runtime dependencies and optional model weights.
+## MutaBench-Core cohort
 
-Historical input versions remain frozen for provenance. Use the intended
-version and evaluation exclusions; older prompts or assay scopes must not be
-treated as interchangeable with the current comparison.
+`benchmark/core_cohort.json` defines a curated **20-assay** cohort spanning all 6 molecular systems (`Protein`, `RNA`, `Protein–Protein`, `Protein–RNA`, `Protein–DNA`, `Protein–Ligand`, `ADMET Classification`, `ADMET Regression`) for rapid iteration and standardized community leaderboard comparisons.
+
+## Versioning, licensing, and boundaries
+
+- Pin dataset revisions rather than relying on a mutable branch when reproducing paper tables.
+- Keep support examples and independent query evaluation labels strictly separated.
+- Preserve missing evidence features as unavailable/null with reasons (missing evidence is never scored as zero).
+- Code in this repository is MIT-licensed; biological datasets retain their upstream source-specific terms (`SOURCES.md` and `THIRD_PARTY_NOTICES.md`).

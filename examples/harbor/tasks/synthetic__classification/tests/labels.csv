@@ -1,0 +1,5 @@
+task_id,variant_id,label
+synthetic/classification,v1,0
+synthetic/classification,v2,0
+synthetic/classification,v3,1
+synthetic/classification,v4,1

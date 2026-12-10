@@ -1,0 +1,12 @@
+.git
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+outputs
+runs
+.env
+*.tar.gz
+*.zip
+*.pptx
+*.docx
