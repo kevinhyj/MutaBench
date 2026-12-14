@@ -980,16 +980,16 @@
     }
   ],
   "score_sources": {
-    "results/multiround/reference/MULTIROUND_MATCHED_PER_ASSAY.csv": "3aa08328e4ee23b38736e8ea8d4c2908c5866db462c89d60b6cc3fb6ffb2ef86",
+    "results/multiround/reference/MULTIROUND_MATCHED_PER_ASSAY.csv": "dbdb4d56c544980382c4f3bbb89628c081f4737ef593a66f679e4fcfbf561687",
     "results/core/ppi_sources.csv": "b1150483cadf54011e4f69cb037d68c6ea91907e51f57160f70fc915be8868b8",
     "results/core/ppi_categories.csv": "83102e5e6b03411cfee7705515bbc41c43998fd8816839b767a0b4c40fe3fb38",
     "results/core/stability.csv": "490ff88a50b30ad29e9d266d050b8f95acbcf35d1517ceac0426d9ecde3497db",
     "results/core/baselines.csv": "657012c460a0ed77309704ccdcc239b436ec273418889f1fbaf464f24da64282",
-    "results/core/multiround_supplement.csv": "ffd9c856dab6667e519fa705983b983dd64876188b0e209fa2565cd6167b6784",
     "results/core/scores.csv": "d1e933f305f44c6283a1ecef04dd7d034e3115039b06e83f3f0877825e18e614",
     "results/core/ppi_sensitivity.csv": "3cfb94caa9ed208e53eb719d5fa07b1cac9aeefd77a5b533736df6a85e395d11",
     "results/core/costs.json": "6f52116e8a69923542a0dfc0f19d8de0bb78597270a0d57e16ddef606540b099",
     "publication/core/membership.csv": "b336dbb9a7fa92ce8c20049e9075f728363efb46dd0a2aeb86c7ca9c9a967282",
-    "publication/core/ppi_panel.json": "1f1915d9e0b7f8efc09d3458b117fe0f1aec84e971de408b31766447ae317c6b"
+    "publication/core/ppi_panel.json": "1f1915d9e0b7f8efc09d3458b117fe0f1aec84e971de408b31766447ae317c6b",
+    "results/multiround/reference/MULTIROUND_SUMMARY.csv": "e8b3bfd74898b0fd5d8ad0fa73c9a2242ad9cb4a5c4b21a011b01ba5a8079001"
   }
 }
