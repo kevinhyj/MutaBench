@@ -11,17 +11,12 @@ DEFAULT_CACHE_DIR = Path.home() / ".cache" / "mutabench"
 SPLIT_PATTERNS: dict[str, list[str]] = {
     "core": [
         "README.md",
-        "SOURCES.md",
-        "docs/previews/*",
-        "resources/tables/*",
-        "browse/protein_single_chain/*",
-        "browse/rna_single_chain/*",
-        "browse/ligand_classification/*",
-        "browse/ligand_regression/*",
-        "browse/protein_protein/*",
-        "browse/protein_rna/*",
-        "browse/protein_dna/*",
-        "browse/protein_ligand/*",
+        "resources/browse/zeroshot_queries/*",
+        "resources/browse/zeroshot_labels/*",
+        "resources/browse/zeroshot_requests/*",
+        "results/browse/zeroshot_results/*",
+        "results/browse/zeroshot_predictions/*",
+        "resources/zeroshot/runtime/**",
     ],
     "browse": [
         "README.md",
@@ -115,7 +110,10 @@ def download_split(
     except ImportError as exc:
         raise RuntimeError("Install data dependencies first: pip install 'mutabench[data]'") from exc
 
-    rev = revision or ("main" if split in {"core", "browse", "previews"} else binding["revision"])
+    core_plan = json.loads((ROOT / "benchmark/core_protocols.json").read_text()) if split == "core" else None
+    rev = revision or (core_plan["hf_revision"] if core_plan else "main" if split in {"browse", "previews"} else binding["revision"])
+    if core_plan and rev != core_plan["hf_revision"]:
+        raise ValueError("Core inputs are frozen to core_protocols.json; update the binding before changing revision")
     snapshot_download(
         repo_id=repo_id,
         repo_type="dataset",
@@ -128,13 +126,31 @@ def download_split(
         if sha256_file(release_file) != binding["release_manifest_sha256"]:
             raise ValueError("Pinned release manifest checksum mismatch")
         verify_pinned_artifacts(target, tables_only=(split == "tables"))
-    return {
+    result = {
         "status": "PASS",
         "split": split,
         "repo_id": repo_id,
         "revision": rev,
         "local_dir": str(target),
     }
+    if split == "core":
+        from .core import build_code_bindings, build_core
+
+        manifest_path = target / "core/MANIFEST.json"
+        if manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text())
+            if manifest["protocol_definition_sha256"] != sha256_file(ROOT / "benchmark/core_protocols.json"):
+                raise ValueError("Existing Core output uses a different definition; choose a fresh output directory")
+            if manifest.get("build_code_sha256") != build_code_bindings():
+                raise ValueError("Existing Core output uses different build/scoring code; choose a fresh output directory")
+            for relative, record in manifest["files"].items():
+                if sha256_file(target / "core" / relative) != record["sha256"]:
+                    raise ValueError("Existing Core output checksum mismatch")
+        else:
+            manifest = build_core(target, target)
+        result["materialized_core"] = str(target / "core")
+        result["tasks"] = manifest["protocols"][0]["tasks"]
+    return result
 
 
 def list_available_tasks(

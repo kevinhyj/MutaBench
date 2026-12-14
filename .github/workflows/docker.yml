@@ -29,13 +29,15 @@ jobs:
       - name: Verify standalone container evaluate CLI
         run: |
           mkdir -p "$PWD/outputs"
+          sudo chown 10001:10001 "$PWD/outputs"
           docker run --rm -v "$PWD:/work" -w /work ghcr.io/kevinhyj/mutabench:1.0.0 \
             evaluate --tasks examples/tasks.json --labels examples/labels.csv \
                      --predictions examples/predictions.csv --output outputs/docker_eval.json
       - name: Build and oracle-verify synthetic Harbor task container
         run: |
           TASK_DIR="examples/harbor/tasks/synthetic__regression"
-          mkdir -p "$PWD/outputs/harbor_verifier"
+          sudo mkdir -p "$PWD/outputs/harbor_verifier"
+          sudo chown 10001:10001 "$PWD/outputs/harbor_verifier"
           docker build -t mutabench-harbor-test:latest "$TASK_DIR/environment"
           docker run --rm --network none \
             -v "$PWD/$TASK_DIR/solution:/solution:ro" \

@@ -16,3 +16,11 @@ Before a full dataset release, each source's terms and provenance must be
 documented in its dataset card. Private cohorts and unresolved sharing-permission
 sources are excluded from this initial public code export.
 
+
+Private Core distribution review uses the pinned
+[source inventory](https://huggingface.co/datasets/yanjiehuang/MutaBench/blob/1b77de1e7da8d750c3bfaa0181d190e6838588d0/SOURCES.md).
+The [AbAgym card](https://huggingface.co/datasets/RosettaCommons/AbAgym)
+specifies non-commercial use only. Keep affected tasks and mixed derivatives
+out of any unrestricted commercial package pending permission. Check each
+source, endpoint and assay separately. The private archive includes evaluator
+labels and saved results and must never be distributed as an agent image.

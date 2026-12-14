@@ -98,6 +98,9 @@ def build_parser() -> argparse.ArgumentParser:
     pk.add_argument("--cohort", default="custom")
     pk.add_argument("--url", default="")
     pk.add_argument("--verify-only", action="store_true")
+    pk.add_argument("--tasks", type=Path)
+    pk.add_argument("--labels", type=Path)
+    pk.add_argument("--predictions", type=Path)
     pk.add_argument("--output", type=Path, required=True)
 
     # 7. export-harbor
@@ -183,7 +186,8 @@ def main(argv: list[str] | None = None) -> None:
 
         elif args.command == "pack-submission":
             if args.verify_only:
-                res = verify_submission_file(args.output)
+                res = verify_submission_file(args.output, tasks_path=args.tasks, labels_path=args.labels,
+                                             predictions_path=args.predictions, eval_path=args.eval_path)
             else:
                 if args.output.exists():
                     parser.error("Choose a fresh output file; existing submissions are never overwritten")

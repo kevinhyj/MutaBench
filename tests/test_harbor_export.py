@@ -6,6 +6,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
+try:
+    import tomllib
+except ModuleNotFoundError:
+    import tomli as tomllib
+
 from mutabench.harbor import export_harbor_tasks
 from mutabench.harbor.reward import compute_harbor_reward
 
@@ -40,6 +47,7 @@ def test_harbor_export_and_local_oracle_verifier(tmp_path):
     # Simulate Harbor verifier using test.sh with oracle_predictions.csv
     verifier_dir = tmp_path / "verifier"
     env = dict(os.environ)
+    env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env.get("PATH", "")
     env["PYTHONPATH"] = str(root) + (":" + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     env["VERIFIER_DIR"] = str(verifier_dir)
     env["PRED_PATH"] = str(task_dir / "solution/oracle_predictions.csv")
@@ -48,8 +56,11 @@ def test_harbor_export_and_local_oracle_verifier(tmp_path):
     assert float((verifier_dir / "reward.txt").read_text().strip()) == 1.0
     reward_json = json.loads((verifier_dir / "reward.json").read_text())
     assert reward_json["schema_valid"] == 1.0
-    assert reward_json["primary_metric"] == 1.0
-    assert reward_json["reward_clipped01"] == 1.0
+    assert all(type(value) in (float,int) for value in reward_json.values())
+    diagnostics = json.loads((verifier_dir / "diagnostics.json").read_text())
+    assert diagnostics["primary_metric"] == diagnostics["reward_clipped01"] == 1.0
+    config = tomllib.loads((task_dir / "task.toml").read_text())
+    assert config["artifacts"] == [{"source":"/workspace/predictions.csv","destination":"predictions.csv"}]
 
 
 def test_clipped01_clamps_negative_spearman_while_keeping_raw_in_json(tmp_path):
@@ -107,3 +118,30 @@ def test_harbor_reward_handles_missing_predictions(tmp_path):
     assert payload["schema_valid"] == 0.0
     assert float((vdir / "reward.txt").read_text().strip()) == 0.0
     assert sys.executable
+
+
+def test_nonroot_and_protected_input_defaults(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    out = tmp_path / "export"
+    export_harbor_tasks(tasks_path=root / "examples/tasks.json", labels_path=root / "examples/labels.csv", output_dir=out)
+    task = out / "tasks/synthetic__regression"
+    config = tomllib.loads((task / "task.toml").read_text())
+    assert config["agent"]["user"] == "10001:10001"
+    assert config["verifier"]["environment_mode"] == "separate"
+    assert config["verifier"]["user"] == "0:0"
+    docker = (task / "environment/Dockerfile").read_text()
+    assert "chmod -R a-w /workspace/data" in docker
+    assert "chmod 1777 /workspace" in docker
+    assert docker.endswith("USER 10001:10001\n")
+    with pytest.raises(ValueError, match="empty Harbor"):
+        export_harbor_tasks(tasks_path=root / "examples/tasks.json", labels_path=root / "examples/labels.csv", output_dir=out)
+
+
+def test_fewshot_is_not_silently_exported_as_zeroshot(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    data = json.loads((root / "examples/tasks.json").read_text())
+    data["tasks"][0]["protocol"] = "fewshot"
+    path = tmp_path / "tasks.json"
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="single-pass"):
+        export_harbor_tasks(tasks_path=path, labels_path=root / "examples/labels.csv", output_dir=tmp_path / "export")

@@ -1,0 +1,111 @@
+{
+  "schema": "mutabench-core-category-annotations-v1",
+  "scope": "Readout annotations for selected protocol extensions; not changes to original Supplementary taxonomy",
+  "source_sha256": "835a2767ff0aca854f22e12800ab0568d3457850737c195cf517a6ab9d294cb4",
+  "records": [
+    {
+      "system": "protein",
+      "assay_id": "GFP_AEQVI_Sarkisyan_2016",
+      "category": "荧光蛋白/荧光表型",
+      "source": "ProteinGym",
+      "evidence_path": "zeroshot/inputs/monomer_sequences_semantics_20261015_v3/TASK_DEFINITIONS.json",
+      "evidence_sha256": "43be28df77511d6779af8a8cf581bfdbd6fae4b1d084af8695212a27354c5bd3",
+      "selection_type": "FACS",
+      "selection_assay": "Fluorescence",
+      "raw_phenotype": "mean_medianBrightness_per_aaseq",
+      "curation_method": "manual_readout_annotation",
+      "category_extension": false
+    },
+    {
+      "system": "protein",
+      "assay_id": "HIS7_YEAST_Pokusaeva_2019",
+      "category": "生长/适应度/功能互补",
+      "source": "ProteinGym",
+      "evidence_path": "zeroshot/inputs/monomer_sequences_semantics_20261015_v3/TASK_DEFINITIONS.json",
+      "evidence_sha256": "43be28df77511d6779af8a8cf581bfdbd6fae4b1d084af8695212a27354c5bd3",
+      "selection_type": "Growth",
+      "selection_assay": "Growth",
+      "raw_phenotype": "selection",
+      "curation_method": "manual_readout_annotation",
+      "category_extension": false
+    },
+    {
+      "system": "protein",
+      "assay_id": "PPARG_HUMAN_Majithia_2016",
+      "category": "细胞功能/信号/药物响应",
+      "source": "ProteinGym",
+      "evidence_path": "zeroshot/inputs/monomer_sequences_semantics_20261015_v3/TASK_DEFINITIONS.json",
+      "evidence_sha256": "43be28df77511d6779af8a8cf581bfdbd6fae4b1d084af8695212a27354c5bd3",
+      "selection_type": "FACS",
+      "selection_assay": "Expression of CD36",
+      "raw_phenotype": "Experimental function score",
+      "curation_method": "manual_readout_annotation",
+      "category_extension": false
+    },
+    {
+      "system": "protein",
+      "assay_id": "Q6WV12_9MAXI_Somermeyer_2022",
+      "category": "荧光蛋白/荧光表型",
+      "source": "ProteinGym",
+      "evidence_path": "zeroshot/inputs/monomer_sequences_semantics_20261015_v3/TASK_DEFINITIONS.json",
+      "evidence_sha256": "43be28df77511d6779af8a8cf581bfdbd6fae4b1d084af8695212a27354c5bd3",
+      "selection_type": "FACS",
+      "selection_assay": "Fluorescence",
+      "raw_phenotype": "replicates_mean_brightness",
+      "curation_method": "manual_readout_annotation",
+      "category_extension": false
+    },
+    {
+      "system": "protein",
+      "assay_id": "RASK_HUMAN_Weng_2022_abundance",
+      "category": "丰度/表达",
+      "source": "ProteinGym",
+      "evidence_path": "zeroshot/inputs/monomer_sequences_semantics_20261015_v3/TASK_DEFINITIONS.json",
+      "evidence_sha256": "43be28df77511d6779af8a8cf581bfdbd6fae4b1d084af8695212a27354c5bd3",
+      "selection_type": "",
+      "selection_assay": "Yeast growth",
+      "raw_phenotype": "fitness",
+      "curation_method": "manual_readout_annotation",
+      "category_extension": false
+    },
+    {
+      "system": "protein",
+      "assay_id": "RASK_HUMAN_Weng_2022_binding-DARPin_K55",
+      "category": "蛋白结合/相互作用",
+      "source": "ProteinGym",
+      "evidence_path": "zeroshot/inputs/monomer_sequences_semantics_20261015_v3/TASK_DEFINITIONS.json",
+      "evidence_sha256": "43be28df77511d6779af8a8cf581bfdbd6fae4b1d084af8695212a27354c5bd3",
+      "selection_type": "",
+      "selection_assay": "Yeast growth",
+      "raw_phenotype": "fitness",
+      "curation_method": "manual_readout_annotation",
+      "category_extension": true
+    },
+    {
+      "system": "protein",
+      "assay_id": "SC6A4_HUMAN_Young_2021",
+      "category": "丰度/表达",
+      "source": "ProteinGym",
+      "evidence_path": "zeroshot/inputs/monomer_sequences_semantics_20261015_v3/TASK_DEFINITIONS.json",
+      "evidence_sha256": "43be28df77511d6779af8a8cf581bfdbd6fae4b1d084af8695212a27354c5bd3",
+      "selection_type": "Fluorescence",
+      "selection_assay": "Fluorescence",
+      "raw_phenotype": "avg_MYC",
+      "curation_method": "manual_readout_annotation",
+      "category_extension": false
+    },
+    {
+      "system": "protein",
+      "assay_id": "YAP1_HUMAN_Araya_2012",
+      "category": "蛋白结合/相互作用",
+      "source": "ProteinGym",
+      "evidence_path": "zeroshot/inputs/monomer_sequences_semantics_20261015_v3/TASK_DEFINITIONS.json",
+      "evidence_sha256": "43be28df77511d6779af8a8cf581bfdbd6fae4b1d084af8695212a27354c5bd3",
+      "selection_type": "Binding",
+      "selection_assay": "peptide binding",
+      "raw_phenotype": "W",
+      "curation_method": "manual_readout_annotation",
+      "category_extension": true
+    }
+  ]
+}
