@@ -24,7 +24,7 @@ Four historical protein–protein controls contribute to the Multi-round aggrega
 
 ## Upload
 
-With write access to the dataset, submit the prepared directory as a dataset pull request.
+Sign in with your Hugging Face account and submit the prepared directory as a dataset pull request. A dataset maintainer can review and merge the proposed files.
 
 ```sh
 hf auth login
