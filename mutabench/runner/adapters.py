@@ -113,12 +113,19 @@ class OpenAICompatibleAdapter:
         return text, int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0))
 
     def predict_task(self, task_payload: dict, arm: str, *, max_repairs: int = 1) -> PredictorResult:
-        t0 = time.perf_counter()
         expected_ids = [c["variant_id"] for c in task_payload["candidates"]]
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": build_user_prompt(task_payload, arm)},
         ]
+        return self.predict_messages(messages, expected_ids, max_repairs=max_repairs)
+
+    def predict_messages(
+        self, messages: list[dict[str, str]], expected_ids: list[str], *, max_repairs: int = 1
+    ) -> PredictorResult:
+        """Score a frozen request with its original message content and expected IDs."""
+        t0 = time.perf_counter()
+        messages = list(messages)
         total_pt = total_ct = repairs = 0
         last_err: Exception | None = None
         for attempt in range(max_repairs + 1):
