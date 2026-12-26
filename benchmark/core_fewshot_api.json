@@ -1,0 +1,235 @@
+{
+  "assays": [
+    {
+      "dataset": "proteingym",
+      "assay_id": "A4_HUMAN_Seuma_2022",
+      "support_sources": [
+        "experiments/fewshot_protein_order12_gapfill_seed42_20261007/episodes/protein__A4_HUMAN_Seuma_2022__m1/train.json",
+        "experiments/fewshot_protein_order12_gapfill_seed42_20261007/episodes/protein__A4_HUMAN_Seuma_2022__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "AMFR_HUMAN_Tsuboyama_2023_4G3O",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__AMFR_HUMAN_Tsuboyama_2023_4G3O__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__AMFR_HUMAN_Tsuboyama_2023_4G3O__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "BBC1_YEAST_Tsuboyama_2023_1TG0",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__BBC1_YEAST_Tsuboyama_2023_1TG0__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__BBC1_YEAST_Tsuboyama_2023_1TG0__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "BCHB_CHLTE_Tsuboyama_2023_2KRU",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__BCHB_CHLTE_Tsuboyama_2023_2KRU__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__BCHB_CHLTE_Tsuboyama_2023_2KRU__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "CATR_CHLRE_Tsuboyama_2023_2AMI",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__CATR_CHLRE_Tsuboyama_2023_2AMI__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__CATR_CHLRE_Tsuboyama_2023_2AMI__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "CSN4_MOUSE_Tsuboyama_2023_1UFM",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__CSN4_MOUSE_Tsuboyama_2023_1UFM__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__CSN4_MOUSE_Tsuboyama_2023_1UFM__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "CUE1_YEAST_Tsuboyama_2023_2MYX",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__CUE1_YEAST_Tsuboyama_2023_2MYX__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__CUE1_YEAST_Tsuboyama_2023_2MYX__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "DLG4_HUMAN_Faure_2021",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__DLG4_HUMAN_Faure_2021__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__DLG4_HUMAN_Faure_2021__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "DOCK1_MOUSE_Tsuboyama_2023_2M0Y",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__DOCK1_MOUSE_Tsuboyama_2023_2M0Y__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__DOCK1_MOUSE_Tsuboyama_2023_2M0Y__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "PABP_YEAST_Melamed_2013",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__PABP_YEAST_Melamed_2013__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__PABP_YEAST_Melamed_2013__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "PITX2_HUMAN_Tsuboyama_2023_2L7M",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__PITX2_HUMAN_Tsuboyama_2023_2L7M__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__PITX2_HUMAN_Tsuboyama_2023_2L7M__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "RAD_ANTMA_Tsuboyama_2023_2CJJ",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__RAD_ANTMA_Tsuboyama_2023_2CJJ__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__RAD_ANTMA_Tsuboyama_2023_2CJJ__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "RCD1_ARATH_Tsuboyama_2023_5OAO",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__RCD1_ARATH_Tsuboyama_2023_5OAO__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__RCD1_ARATH_Tsuboyama_2023_5OAO__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "RPC1_BP434_Tsuboyama_2023_1R69",
+      "support_sources": [
+        "experiments/fewshot_protein_order12_gapfill_seed42_20261007/episodes/protein__RPC1_BP434_Tsuboyama_2023_1R69__m1/train.json",
+        "experiments/fewshot_protein_order12_gapfill_seed42_20261007/episodes/protein__RPC1_BP434_Tsuboyama_2023_1R69__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "SAV1_MOUSE_Tsuboyama_2023_2YSB",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__SAV1_MOUSE_Tsuboyama_2023_2YSB__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__SAV1_MOUSE_Tsuboyama_2023_2YSB__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "proteingym",
+      "assay_id": "THO1_YEAST_Tsuboyama_2023_2WQG",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__THO1_YEAST_Tsuboyama_2023_2WQG__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/protein__THO1_YEAST_Tsuboyama_2023_2WQG__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "ppi",
+      "assay_id": "bindinggym__BH3_Mcl-1_normed_3KZ0",
+      "support_sources": [
+        "experiments/complex_fewshot_expanded_independent32_seed42_20260929/datasets/bindinggym__BH3_Mcl-1_normed_3KZ0/support_exact1_n32.json",
+        "experiments/complex_fewshot_expanded_independent32_seed42_20260929/datasets/bindinggym__BH3_Mcl-1_normed_3KZ0/support_exact2_n32.json"
+      ]
+    },
+    {
+      "dataset": "ppi",
+      "assay_id": "bindinggym__KRAS_DARPinK27_norfitness_5O2S",
+      "support_sources": [
+        "experiments/complex_fewshot_expanded_independent32_seed42_20260929/datasets/bindinggym__KRAS_DARPinK27_norfitness_5O2S/support_exact1_n32.json",
+        "experiments/complex_fewshot_expanded_independent32_seed42_20260929/datasets/bindinggym__KRAS_DARPinK27_norfitness_5O2S/support_exact2_n32.json"
+      ]
+    },
+    {
+      "dataset": "ppi",
+      "assay_id": "bindinggym__KRAS_PICK3CG-RBD_norfitness_1HE8",
+      "support_sources": [
+        "experiments/complex_fewshot_expanded_independent32_seed42_20260929/datasets/bindinggym__KRAS_PICK3CG-RBD_norfitness_1HE8/support_exact1_n32.json",
+        "experiments/complex_fewshot_expanded_independent32_seed42_20260929/datasets/bindinggym__KRAS_PICK3CG-RBD_norfitness_1HE8/support_exact2_n32.json"
+      ]
+    },
+    {
+      "dataset": "ppi",
+      "assay_id": "bindinggym__KRAS_SOS1_norfitness_8BE4",
+      "support_sources": [
+        "experiments/complex_fewshot_expanded_independent32_seed42_20260929/datasets/bindinggym__KRAS_SOS1_norfitness_8BE4/support_exact1_n32.json",
+        "experiments/complex_fewshot_expanded_independent32_seed42_20260929/datasets/bindinggym__KRAS_SOS1_norfitness_8BE4/support_exact2_n32.json"
+      ]
+    },
+    {
+      "dataset": "rnagym",
+      "assay_id": "Beck_2022_ribozyme",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Beck_2022_ribozyme__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Beck_2022_ribozyme__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "rnagym",
+      "assay_id": "Janzen_2022_fam1b1_ribozyme",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Janzen_2022_fam1b1_ribozyme__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Janzen_2022_fam1b1_ribozyme__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "rnagym",
+      "assay_id": "Li_2016_tRNA",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Li_2016_tRNA__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Li_2016_tRNA__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "rnagym",
+      "assay_id": "McRae_2024_t1_ribozyme",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__McRae_2024_t1_ribozyme__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__McRae_2024_t1_ribozyme__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "rnagym",
+      "assay_id": "Roberts_2023_cepeb3_ribozyme",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Roberts_2023_cepeb3_ribozyme__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Roberts_2023_cepeb3_ribozyme__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "rnagym",
+      "assay_id": "Tome_2014_NELFE_aptamer",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Tome_2014_NELFE_aptamer__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Tome_2014_NELFE_aptamer__m2/train.json"
+      ]
+    },
+    {
+      "dataset": "rnagym",
+      "assay_id": "Zhang_2020_cpeb3_ribozyme",
+      "support_sources": [
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Zhang_2020_cpeb3_ribozyme__m1/train.json",
+        "experiments/fewshot_n250_order12_baselines_seed42_20260929/episodes/rna__Zhang_2020_cpeb3_ribozyme__m2/train.json"
+      ]
+    }
+  ],
+  "source_tables": {
+    "final_results": {
+      "results/browse/final_results/part-00000.parquet": "8a1140371726a2a4a87babd7d3d823a6074348d14cb6b7e3edf8d888edc5e525"
+    },
+    "final_queries": {
+      "results/browse/final_queries/part-00000.parquet": "b81c116483e76a3c87867bc9d4c7dbf3cf11078e288c2f625a8511d03cf360f1"
+    },
+    "final_evaluator_labels": {
+      "results/browse/final_evaluator_labels/part-00000.parquet": "64c94a0ccdade058f1ba504ec43794bd2658f0757c27b2b3a8a8dc38f705a181"
+    },
+    "experiment_examples": {
+      "results/browse/experiment_examples/part-00000.parquet": "e21172e4d17fe683f890342d81693a0ed25603493f0b5adb0855cb58854291d6",
+      "results/browse/experiment_examples/part-00001.parquet": "477482d6731748d2038f9d8bceed92cb4baf6d4946ca101f5084437434d4c299"
+    }
+  }
+}

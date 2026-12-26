@@ -12,8 +12,12 @@
     },
     "fewshot": {
       "archived_assays": 27,
-      "status": "archived_scores",
-      "required_inputs": "Frozen support and query records with aligned evaluator labels."
+      "status": "ready",
+      "runnable_assays": 27,
+      "tasks": 54,
+      "requests": 540,
+      "variants": 13500,
+      "source_revision": "c99a5b96ed292e3acc7cca51eed39fee17211203"
     },
     "multiround": {
       "archived_assays": 16,
