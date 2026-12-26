@@ -1,0 +1,40 @@
+{
+  "assays": {
+    "protein": [
+      "D7PM05_CLYGR_Somermeyer_2022",
+      "KCNJ2_MOUSE_Coyote-Maestas_2022_surface",
+      "MET_HUMAN_Estevam_2023",
+      "MK01_HUMAN_Brenan_2016",
+      "Q8WTC7_9CNID_Somermeyer_2022",
+      "SC6A4_HUMAN_Young_2021",
+      "YAP1_HUMAN_Araya_2012"
+    ],
+    "rna": [
+      "McRae_2024_t1_ribozyme",
+      "Roberts_2023_cepeb3_ribozyme",
+      "Roberts_2023_hh_ribozyme",
+      "Roberts_2023_hp_ribozyme"
+    ],
+    "protein_protein": [
+      "bindinggym__5A12_VEGF_fitness_4ZFF",
+      "bindinggym__KRAS_DARPinK27_norfitness_5O2S",
+      "bindinggym__KRAS_RALGDS-RBD_norfitness_1LFD",
+      "bindinggym__KRAS_SOS1_norfitness_8BE4",
+      "bindinggym__hYAP65_peptide_FunctioncalScore_1JMQ"
+    ]
+  },
+  "sources": {
+    "single_chain": {
+      "archive": "archives/data-0035.tar.gz",
+      "directory": "experiments/multiround_disjoint5000_batch1000_select32_seed42_20261001",
+      "sha256": "29849c76132bf9e0c792186a8d5ad83566a2411fbc2653f2414ecf494491b3e1",
+      "bytes": 947709729
+    },
+    "protein_protein": {
+      "archive": "archives/data-0017.tar.gz",
+      "directory": "experiments/complex_multiround_disjoint5000_batch1000_select32_catalog39_seed42_20261002",
+      "sha256": "99f282226a0b29ef0f45678abda983edb2f38e05d30b48e3f94c7e7ea877f0ab",
+      "bytes": 269039113
+    }
+  }
+}
