@@ -1,7 +1,6 @@
 {
   "schema": "mutabench-core-api-v1",
   "repo_id": "yanjiehuang/MutaBench",
-  "dataset_directory": "publication/core/retrospective-v1",
   "source_revision": "1b77de1e7da8d750c3bfaa0181d190e6838588d0",
   "protocols": {
     "zeroshot": {
